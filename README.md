@@ -10,7 +10,7 @@ This benchmark evaluates retrieval systems on their ability to identify procedur
 - **6 ALFWorld task types** (placement, heating, cooling, cleaning, examination, multi-object)
 - **LLM-as-judge evaluation** with procedural similarity scoring
 - **Standard IR metrics** (P@k, R@k, F1@k, NDCG@k, MAP)
-- 
+  
 ## 📄 Paper
 
 This benchmark is introduced in the following paper:
