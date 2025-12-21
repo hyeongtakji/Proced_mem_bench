@@ -10,6 +10,16 @@ This benchmark evaluates retrieval systems on their ability to identify procedur
 - **6 ALFWorld task types** (placement, heating, cooling, cleaning, examination, multi-object)
 - **LLM-as-judge evaluation** with procedural similarity scoring
 - **Standard IR metrics** (P@k, R@k, F1@k, NDCG@k, MAP)
+- 
+## 📄 Paper
+
+This benchmark is introduced in the following paper:
+
+**Procedural Memory Benchmark: Evaluating Retrieval of Task-Oriented Trajectories**  
+arXiv preprint: https://www.arxiv.org/abs/2511.21730
+
+If you use this benchmark in your work, please cite the paper.
+
 
 ### Key Features
 
@@ -356,6 +366,15 @@ Results are saved to `./results/` in your current working directory.
 - **Examples**: See [examples/](examples/) for working implementations
 - **Validation**: Use [tests/validate_retrieval.py](tests/validate_retrieval.py) to test your implementation
 
+### Citation
+
+```bibtex
+@article{procedural_memory_benchmark_2025,
+  title={Procedural Memory Benchmark: Evaluating Retrieval of Task-Oriented Trajectories},
+  author={Kohar, Ishant},
+  journal={arXiv preprint arXiv:2511.21730},
+  year={2025}
+}
 
 
 ## 📄 License
