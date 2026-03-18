@@ -4,7 +4,8 @@ A standardized benchmark for evaluating **procedural memory retrieval systems** 
 
 ## 📋 Overview
 
-This benchmark evaluates retrieval systems on their ability to identify procedurally similar trajectories across:
+This benchmark evaluates retrieval systems on their ability to identify procedurally similar trajectories. Currently available: **ALFWorld** (text-based household tasks). Coming soon: **OSWorld** (real computer environments with visual and multimodal retrieval).
+
 - **40 complexity-stratified queries** (11 HARD, 14 MEDIUM, 15 EASY)
 - **336 AgentInstruct trajectories** with state-action pairs
 - **6 ALFWorld task types** (placement, heating, cooling, cleaning, examination, multi-object)
@@ -13,13 +14,22 @@ This benchmark evaluates retrieval systems on their ability to identify procedur
   
 ## 📄 Paper
 
-This benchmark is introduced in the following paper:
+**Proced-Mem: Benchmarking Procedural Memory Retrieval in Language Agents Across Domains**<br>
+Ishant K, Aswanth Krishnan<br>
+*MemAgents Workshop @ ICLR 2026* (camera-ready forthcoming)
 
-**Procedural Memory Benchmark: Evaluating Retrieval of Task-Oriented Trajectories**  
-arXiv preprint: https://www.arxiv.org/abs/2511.21730
+The ALFWorld sub-domain was first presented in our preliminary preprint:
+[arXiv:2511.21730](https://arxiv.org/abs/2511.21730)
 
-If you use this benchmark in your work, please cite the paper.
+If you use this benchmark in your work, please cite the paper (see [Citation](#citation)).
 
+
+## Roadmap
+
+| Sub-domain | Status | Description |
+|---|---|---|
+| **ALFWorld** | Available | 336 trajectories, 40 queries, 6 text-only retrieval methods, LLM-as-judge evaluation |
+| **OSWorld** | Coming Soon | 206 computer tasks across Chrome, LibreOffice, Terminal & GNOME. 7 retrieval methods spanning text, visual, and multimodal modalities. Hierarchical ground truth at two granularity levels (L1: 15 patterns, L2: 5 clusters). Leave-one-out evaluation protocol. |
 
 ### Key Features
 
@@ -369,13 +379,14 @@ Results are saved to `./results/` in your current working directory.
 ### Citation
 
 ```bibtex
-@article{procedural_memory_benchmark_2025,
-  title={Procedural Memory Benchmark: Evaluating Retrieval of Task-Oriented Trajectories},
-  author={Kohar, Ishant},
+@article{kohar2025procedural,
+  title={A Benchmark for Procedural Memory Retrieval in Language Agents},
+  author={Kohar, Ishant and Krishnan, Aswanth},
   journal={arXiv preprint arXiv:2511.21730},
-  year={2025}
+  year={2025},
+  note={Extended version accepted at MemAgents Workshop @ ICLR 2026}
 }
-
+```
 
 ## 📄 License
 
