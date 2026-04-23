@@ -1,0 +1,17 @@
+{
+  "note": "Synthetic format example only. These labels are placeholders and are not OSWorld ground truth.",
+  "annotations": [
+    {
+      "example_id": "00000000-0000-0000-0000-000000000001",
+      "domain": "synthetic_domain",
+      "l1_label": "synthetic_coarse_procedure",
+      "l2_label": "synthetic_fine_procedure"
+    },
+    {
+      "example_id": "00000000-0000-0000-0000-000000000002",
+      "domain": "synthetic_domain",
+      "l1_label": "synthetic_coarse_procedure",
+      "l2_label": "synthetic_other_fine_procedure"
+    }
+  ]
+}

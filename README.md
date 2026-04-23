@@ -4,7 +4,7 @@ A standardized benchmark for evaluating **procedural memory retrieval systems** 
 
 ## 📋 Overview
 
-This benchmark evaluates retrieval systems on their ability to identify procedurally similar trajectories. Currently available: **ALFWorld** (text-based household tasks). Coming soon: **OSWorld** (real computer environments with visual and multimodal retrieval).
+This benchmark evaluates retrieval systems on their ability to identify procedurally similar trajectories. Currently available: **ALFWorld** (text-based household tasks). Experimental support is available for **OSWorld** metadata and local result-artifact retrieval through an external OSWorld checkout.
 
 - **40 complexity-stratified queries** (11 HARD, 14 MEDIUM, 15 EASY)
 - **336 AgentInstruct trajectories** with state-action pairs
@@ -29,7 +29,7 @@ If you use this benchmark in your work, please cite the paper (see [Citation](#c
 | Sub-domain | Status | Description |
 |---|---|---|
 | **ALFWorld** | Available | 336 trajectories, 40 queries, 6 text-only retrieval methods, LLM-as-judge evaluation |
-| **OSWorld** | Coming Soon | 206 computer tasks across Chrome, LibreOffice, Terminal & GNOME. 7 retrieval methods spanning text, visual, and multimodal modalities. Hierarchical ground truth at two granularity levels (L1: 15 patterns, L2: 5 clusters). Leave-one-out evaluation protocol. |
+| **OSWorld** | Experimental | Metadata-only loading from an external OSWorld checkout, optional local trajectory/result artifact import, dependency-free text retrieval baseline, and leave-one-out evaluation with user-supplied hierarchical labels. See [docs/OSWORLD_SUPPORT.md](docs/OSWORLD_SUPPORT.md). |
 
 ### Key Features
 
