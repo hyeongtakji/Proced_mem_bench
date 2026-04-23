@@ -49,8 +49,8 @@ Documentation = "https://github.com/yourusername/procedural-memory-benchmark#rea
 Repository = "https://github.com/yourusername/procedural-memory-benchmark"
 Issues = "https://github.com/yourusername/procedural-memory-benchmark/issues"
 
-[tool.setuptools]
-packages = ["procedural_memory_benchmark"]
+[tool.setuptools.packages.find]
+include = ["procedural_memory_benchmark*"]
 
 [tool.setuptools.package-data]
 procedural_memory_benchmark = [
