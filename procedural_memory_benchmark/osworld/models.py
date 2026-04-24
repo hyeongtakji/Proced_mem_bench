@@ -144,3 +144,100 @@ class OSWorldAnnotation:
             "l2_label": self.l2_label,
             "metadata": self.metadata,
         }
+
+
+@dataclass(frozen=True)
+class OSWorldProcedureStep:
+    """Normalized step record for a procedural OSWorld trajectory."""
+
+    step_id: int
+    action: Optional[str] = None
+    response: Optional[str] = None
+    timestamp: Optional[str] = None
+    reward: Optional[float] = None
+    done: Optional[bool] = None
+    screenshot_file: Optional[str] = None
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Return a JSON-serializable representation."""
+        return {
+            "step_id": self.step_id,
+            "action": self.action,
+            "response": self.response,
+            "timestamp": self.timestamp,
+            "reward": self.reward,
+            "done": self.done,
+            "screenshot_file": self.screenshot_file,
+            "metadata": self.metadata,
+        }
+
+
+@dataclass(frozen=True)
+class OSWorldProcedureRecord:
+    """Canonical procedure-centric corpus record for Proced_mem_bench."""
+
+    example_id: str
+    domain: str
+    instruction: str
+    source_dataset: str
+    source_archive: Optional[str]
+    source_result_dir: str
+    trajectory_format: str
+    is_success: bool
+    steps: List[OSWorldProcedureStep]
+    step_count: int
+    artifacts: Dict[str, Any] = field(default_factory=dict)
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Return a JSON-serializable representation."""
+        return {
+            "example_id": self.example_id,
+            "domain": self.domain,
+            "instruction": self.instruction,
+            "source_dataset": self.source_dataset,
+            "source_archive": self.source_archive,
+            "source_result_dir": self.source_result_dir,
+            "trajectory_format": self.trajectory_format,
+            "is_success": self.is_success,
+            "steps": [step.to_dict() for step in self.steps],
+            "step_count": self.step_count,
+            "artifacts": self.artifacts,
+            "metadata": self.metadata,
+        }
+
+
+@dataclass(frozen=True)
+class OSWorldTrajectoryQualityAssessment:
+    """Structured LLM-assisted analysis for one procedural trajectory."""
+
+    example_id: str
+    quality_label: str
+    procedural_richness: int
+    queryability: int
+    reusable_procedure_family: str
+    candidate_l1_label: str
+    candidate_l2_label: str
+    usable_for_pmb: bool
+    noise_sources: List[str] = field(default_factory=list)
+    candidate_queries: List[str] = field(default_factory=list)
+    rationale: str = ""
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Return a JSON-serializable representation."""
+        return {
+            "example_id": self.example_id,
+            "quality_label": self.quality_label,
+            "procedural_richness": self.procedural_richness,
+            "queryability": self.queryability,
+            "reusable_procedure_family": self.reusable_procedure_family,
+            "candidate_l1_label": self.candidate_l1_label,
+            "candidate_l2_label": self.candidate_l2_label,
+            "usable_for_pmb": self.usable_for_pmb,
+            "noise_sources": self.noise_sources,
+            "candidate_queries": self.candidate_queries,
+            "rationale": self.rationale,
+            "metadata": self.metadata,
+        }

@@ -39,8 +39,12 @@ llm_judge = [
     "openai>=1.12.0",
     "python-dotenv>=1.0.1",
 ]
+osworld_tools = [
+    "huggingface_hub>=0.23.0",
+    "openai>=1.12.0",
+]
 all = [
-    "procedural-memory-benchmark[baselines,llm_judge]",
+    "procedural-memory-benchmark[baselines,llm_judge,osworld_tools]",
 ]
 
 [project.urls]

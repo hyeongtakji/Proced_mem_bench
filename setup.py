@@ -32,6 +32,10 @@ setup(
             "openai>=1.12.0",
             "python-dotenv>=1.0.1",
         ],
+        "osworld_tools": [
+            "huggingface_hub>=0.23.0",
+            "openai>=1.12.0",
+        ],
         "all": [
             "chromadb>=0.4.24",
             "sentence-transformers>=2.3.1",
@@ -39,6 +43,7 @@ setup(
             "numpy>=1.21.0",
             "openai>=1.12.0",
             "python-dotenv>=1.0.1",
+            "huggingface_hub>=0.23.0",
         ],
     },
     author="Procedural Memory Research Team",

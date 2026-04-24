@@ -19,3 +19,11 @@ class OSWorldAnnotationError(OSWorldError):
 
 class OSWorldTrajectoryError(OSWorldError):
     """Raised when local OSWorld trajectory artifacts cannot be imported."""
+
+
+class OSWorldPublicDatasetError(OSWorldError):
+    """Raised when public OSWorld trajectory archives cannot be inspected."""
+
+
+class OSWorldLLMAnalysisError(OSWorldError):
+    """Raised when optional LLM-assisted OSWorld analysis fails."""
