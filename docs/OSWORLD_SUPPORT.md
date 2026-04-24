@@ -2,6 +2,8 @@
 
 This fork includes experimental OSWorld support for procedural memory retrieval. OSWorld remains an external project: this package reads metadata and optional local result artifacts from a separate checkout, but it does not vendor OSWorld source code and does not import OSWorld's DesktopEnv or VM execution stack.
 
+For public trajectory archive investigation and canonical corpus preparation on a separate high-resource machine, see [docs/OSWORLD_PUBLIC_TRAJS.md](OSWORLD_PUBLIC_TRAJS.md).
+
 ## What Works Without Extra Assets
 
 Metadata-only mode works with only an OSWorld checkout:
@@ -20,6 +22,12 @@ evaluation_examples/examples/<domain>/*.json
 ```
 
 Domains and examples are discovered from files on disk. The loader does not assume a fixed domain list.
+
+If you want to inspect public OSWorld trajectory archives or use the optional LLM-assisted analysis scripts, install:
+
+```bash
+pip install .[osworld_tools]
+```
 
 ## Optional Local Trajectories
 
