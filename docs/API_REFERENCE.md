@@ -197,7 +197,7 @@ QueryBank(query_bank_path: str = None)
 ```
 
 **Parameters:**
-- `query_bank_path`: Path to query bank JSON (default: package data with 40 queries)
+- `query_bank_path`: Path to query bank JSON (default: package data with 40 queries). Alternate package data banks include `query_side_shift_lite.json` and `query_side_shift_hard.json`; both preserve the original gold relevance labels while paraphrasing query text.
 
 #### Methods
 

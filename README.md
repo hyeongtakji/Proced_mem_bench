@@ -7,6 +7,7 @@ A standardized benchmark for evaluating **procedural memory retrieval systems** 
 This benchmark evaluates retrieval systems on their ability to identify procedurally similar trajectories. Currently available: **ALFWorld** (text-based household tasks). Coming soon: **OSWorld** (real computer environments with visual and multimodal retrieval).
 
 - **40 complexity-stratified queries** (11 HARD, 14 MEDIUM, 15 EASY)
+- **2 paraphrased query-side shift banks** for retrieval robustness checks
 - **336 AgentInstruct trajectories** with state-action pairs
 - **6 ALFWorld task types** (placement, heating, cooling, cleaning, examination, multi-object)
 - **LLM-as-judge evaluation** with procedural similarity scoring
@@ -106,6 +107,16 @@ Overall Metrics:
 
 Results saved to: results/benchmark_agentinstruct_embedding_20251120_195423.json
 ```
+
+### Alternate query banks
+
+The package includes the original query bank plus two paraphrased query-side shift banks:
+
+- `procedural_memory_benchmark/benchmark/data/query_bank.json` - original 40 stratified queries
+- `procedural_memory_benchmark/benchmark/data/query_side_shift_lite.json` - light paraphrases with preserved gold relevance labels
+- `procedural_memory_benchmark/benchmark/data/query_side_shift_hard.json` - stronger paraphrases with preserved gold relevance labels
+
+Pass a shifted bank as a custom `query_bank_path` when you want to evaluate query wording robustness.
 
 ## 🔧 Adding Your Custom Retrieval System
 
@@ -242,7 +253,9 @@ procedural-memory-benchmark/
 │   │   ├── metrics_calculator.py   # IR metrics
 │   │   ├── complexity_analyzer.py  # Complexity analysis
 │   │   └── data/
-│   │       └── query_bank.json     # 40 stratified queries
+│   │       ├── query_bank.json     # 40 stratified queries
+│   │       ├── query_side_shift_lite.json
+│   │       └── query_side_shift_hard.json
 │   ├── agentinstruct/               # AgentInstruct components
 │   │   ├── corpus_loader.py        # Trajectory loading
 │   │   ├── embedder.py             # Embedding generation
